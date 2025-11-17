@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  
+  /* Creaition Design System Variables */
+  --creation-primary-grey: #efefee;
+  --creation-secondary-grey: #bebebe;
+  --creation-background: #f0f0f0;
+  --creation-white: #ffffff;
+  --creation-black: #000000;
+  --creation-text: #000000;
+  
+  /* Font variation settings */
+  --font-normal: "wght" 60, "slnt" 0;
+  --font-medium: "wght" 80, "slnt" 0;
+  --font-semibold: "wght" 120, "slnt" 0;
+  --font-italic: "wght" 60, "slnt" 12;
+  --font-medium-italic: "wght" 80, "slnt" 12;
+  --font-semibold-italic: "wght" 120, "slnt" 12;
+}
+
+@layer base {
+  :root {
+    /* Creaition Design System */
+    --creation-primary-grey: 239 239 238;
+    --creation-secondary-grey: 190 190 190;
+    --creation-background: 240 240 240;
+    --creation-white: 255 255 255;
+    --creation-black: 0 0 0;
+    --creation-text: 0 0 0;
+    
+    /* Legacy system updated to match Creaition */
+    --background: var(--creation-background);
+    --foreground: var(--creation-text);
+    --card: var(--creation-white);
+    --card-foreground: var(--creation-text);
+    --popover: var(--creation-white);
+    --popover-foreground: var(--creation-text);
+    --primary: var(--creation-black);
+    --primary-foreground: var(--creation-white);
+    --secondary: var(--creation-primary-grey);
+    --secondary-foreground: var(--creation-text);
+    --muted: var(--creation-primary-grey);
+    --muted-foreground: var(--creation-secondary-grey);
+    --accent: var(--creation-primary-grey);
+    --accent-foreground: var(--creation-text);
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--creation-white);
+    --border: var(--creation-secondary-grey);
+    --input: var(--creation-primary-grey);
+    --ring: var(--creation-black);
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0rem;
+  }
+  
+  .dark {
+    --background: var(--creation-black);
+    --foreground: var(--creation-white);
+    --card: var(--creation-black);
+    --card-foreground: var(--creation-white);
+    --popover: var(--creation-black);
+    --popover-foreground: var(--creation-white);
+    --primary: var(--creation-white);
+    --primary-foreground: var(--creation-black);
+    --secondary: var(--creation-secondary-grey);
+    --secondary-foreground: var(--creation-white);
+    --muted: var(--creation-secondary-grey);
+    --muted-foreground: var(--creation-primary-grey);
+    --accent: var(--creation-secondary-grey);
+    --accent-foreground: var(--creation-white);
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: var(--creation-white);
+    --border: var(--creation-secondary-grey);
+    --input: var(--creation-secondary-grey);
+    --ring: var(--creation-white);
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-creation-background text-creation-text;
+    font-family: var(--font-eina), system-ui, sans-serif;
+  }
+  
+  /* Creaition Typography Classes */
+  .font-stroke-normal {
+    font-variation-settings: var(--font-normal);
+  }
+  
+  .font-stroke-medium {
+    font-variation-settings: var(--font-medium);
+  }
+  
+  .font-stroke-semibold {
+    font-variation-settings: var(--font-semibold);
+  }
+  
+  .font-stroke-italic {
+    font-variation-settings: var(--font-italic);
+  }
+  
+  .font-stroke-medium-italic {
+    font-variation-settings: var(--font-medium-italic);
+  }
+  
+  .font-stroke-semibold-italic {
+    font-variation-settings: var(--font-semibold-italic);
+  }
+  
+  /* Hover effects with font variations */
+  .hover\\:font-stroke-medium:hover {
+    font-variation-settings: var(--font-medium);
+  }
+  
+  .hover\\:font-stroke-semibold:hover {
+    font-variation-settings: var(--font-semibold);
+  }
+  
+  .hover\\:font-stroke-italic:hover {
+    font-variation-settings: var(--font-italic);
+  }
+  
+  /* TUI ImageEditor Custom Theme */
+  .tui-image-editor {
+    font-family: var(--font-eina), system-ui, sans-serif !important;
+  }
+  
+  .tui-image-editor .tui-button {
+    border-radius: 50px !important;
+    height: 35px !important;
+    font-family: var(--font-eina), system-ui, sans-serif !important;
+    background: var(--creation-white) !important;
+    color: var(--creation-black) !important;
+    border: 1px solid var(--creation-secondary-grey) !important;
+    font-variation-settings: var(--font-normal) !important;
+    transition: all 0.2s ease !important;
+  }
+  
+  .tui-image-editor .tui-button:hover {
+    background: var(--creation-primary-grey) !important;
+    font-variation-settings: var(--font-medium) !important;
+    transform: translateY(-0.125rem) !important;
+  }
+  
+  .tui-image-editor .tui-input {
+    border-radius: 0px !important;
+    height: 50px !important;
+    font-family: var(--font-eina), system-ui, sans-serif !important;
+    border: 1px solid var(--creation-secondary-grey) !important;
+    font-variation-settings: var(--font-normal) !important;
+  }
+  
+  .tui-image-editor .tui-input:focus {
+    border-color: var(--creation-black) !important;
+    font-variation-settings: var(--font-medium) !important;
+  }
+  
+  .tui-image-editor .tui-colorpicker-container {
+    border-radius: 1rem !important;
+  }
+  
+  .tui-image-editor .tui-modal {
+    border-radius: 1rem !important;
+    background: var(--creation-white) !important;
+    border: 1px solid var(--creation-secondary-grey) !important;
+  }
+  
+  .tui-image-editor .tui-toolbar {
+    background: var(--creation-primary-grey) !important;
+    border-radius: 1rem !important;
+    margin: 0.5rem !important;
+  }
+}
+
+
