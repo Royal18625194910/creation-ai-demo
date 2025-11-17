@@ -30,6 +30,7 @@ const ImageEditorClient: React.FC<ImageEditorClientProps> = ({
   const [aiPrompt, setAiPrompt] = useState('');
   const [isAIProcessing, setIsAIProcessing] = useState(false);
   const [showAIInput, setShowAIInput] = useState(false);
+  const [keyNum, setKeyNum] = useState(0);
 
   useEffect(() => {
     setIsClient(true);
@@ -146,7 +147,6 @@ const ImageEditorClient: React.FC<ImageEditorClientProps> = ({
     
     try {
       // 获取当前图像的 base64 数据
-      const editorIns: any = editorInstance.current;
       const imageDataURL = editorInstance.current.toDataURL();
       const base64 = imageDataURL.split(',')[1]; // 移除 data:image/png;base64, 前缀
       
@@ -160,33 +160,13 @@ const ImageEditorClient: React.FC<ImageEditorClientProps> = ({
       
       console.log('AI结果:', result,editorInstance);
       
-      // 检查返回的数据结构
-      if ( result && result?.data && result?.data[0] && result.data[0].b64_json) {
-        const newImageData = `data:image/png;base64,${result.data[0].b64_json}`;
+      const newImageData = `data:image/png;base64,${result.data[0].b64_json}`;
         console.log('editorInstance.current',newImageData ,editorInstance.current);
-
-        // 直接加载新图像到编辑器
-      try {
-        // await editorInstance.current.clearObjects();
         await editorInstance.current.loadImageFromFile(dataURLToFile(newImageData,'ai-generated.png'))
-        
-        
-        // 通知图像变化
-        if (onImageChange) {
-          onImageChange(newImageData);
-        }
-        
+                
         setShowAIInput(false);
         setAiPrompt('');
         toast.success('AI 图片替换成功！');
-      } catch (error) {
-        console.error('加载AI生成的图像失败:', error);
-        toast.error('加载AI生成的图像失败');
-      }
-      } else {
-        console.error('API返回数据格式异常:', result);
-        toast.error('AI 生成失败：返回数据格式异常');
-      }
     } catch (error) {
       console.error('AI 替换失败:', error);
       const errorMessage = error instanceof Error ? error.message : '未知错误';
@@ -219,7 +199,7 @@ const ImageEditorClient: React.FC<ImageEditorClientProps> = ({
   }
 
   return (
-    <div className={`relative bg-gray-50 ${className}`}>
+    <div className={`relative bg-gray-50 ${className}`} key={keyNum}>
       {/* 控制按钮区域 */}
       <div className="mb-4 p-4 bg-white border border-gray-200 rounded-lg">
         <div className="flex gap-2 items-center">
